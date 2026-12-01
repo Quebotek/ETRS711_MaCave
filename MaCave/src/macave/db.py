@@ -206,7 +206,7 @@ def _parse_mysql_url(url: str) -> dict[str, str]:
         ValueError: Si le format d'URL est invalide.
     """
     m = re.match(
-        r"mysql+pymysql://([^:]+):([^@]+)@([^/:]+)(?::(\d+))?/(.+)", url
+        r"mysql\+pymysql://([^:]+):([^@]+)@([^/:]+)(?::(\d+))?/(.+)", url
     )
     if not m:
         raise ValueError(f"DATABASE_URL invalide : {url}")

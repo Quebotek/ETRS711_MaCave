@@ -67,7 +67,6 @@ def index():
             v.type_vin,
             v.millesime,
             v.region,
-            v.photo_url,
             (SELECT AVG(note) FROM evaluations WHERE vin_id = v.id) as note_moyenne,
             (SELECT COUNT(*) FROM evaluations WHERE vin_id = v.id) as nb_evaluations
         FROM bouteilles b
@@ -90,7 +89,6 @@ def index():
                 "type_vin": row["type_vin"],
                 "millesime": row["millesime"],
                 "region": row["region"],
-                "photo_url": row["photo_url"],
                 "note_moyenne": f"{note_moy:.1f}" if note_moy else "Non évalué",
                 "nb_evaluations": row["nb_evaluations"],
                 "bouteilles": []
@@ -171,7 +169,7 @@ def detail_vin(vin_id):
 
     # Infos du vin
     vin = g.db.execute("""
-        SELECT id, domaine, cuvee, type_vin, millesime, region, description, photo_url
+        SELECT id, domaine, cuvee, type_vin, millesime, region, description
         FROM vins WHERE id = ?
     """, (vin_id,)).fetchone()
 
@@ -371,8 +369,7 @@ def historique():
             v.cuvee,
             v.type_vin,
             v.millesime,
-            v.region,
-            v.photo_url
+            v.region
         FROM bouteilles b
         JOIN vins v ON b.vin_id = v.id
         LEFT JOIN evaluations e ON b.id = e.bouteille_id
@@ -397,7 +394,6 @@ def historique():
                 "type_vin": row["type_vin"],
                 "millesime": row["millesime"],
                 "region": row["region"],
-                "photo_url": row["photo_url"],
             }
         })
 

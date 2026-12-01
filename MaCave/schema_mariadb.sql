@@ -30,8 +30,7 @@ CREATE TABLE IF NOT EXISTS vins (
     type_vin VARCHAR(255) NOT NULL,
     millesime INT NOT NULL,
     region VARCHAR(255) NOT NULL,
-    description TEXT,
-    photo_url TEXT
+    description TEXT
 );
 
 CREATE TABLE IF NOT EXISTS bouteilles (

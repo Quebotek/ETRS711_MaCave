@@ -246,7 +246,6 @@ def create_vin(
     millesime: int,
     region: str,
     description: str,
-    photo_url: str,
     conn: sqlite3.Connection,
 ) -> Vin | None:
     """Crée une nouvelle référence de vin dans le catalogue.
@@ -274,9 +273,9 @@ def create_vin(
         return None
 
     cursor = conn.execute(
-        "INSERT INTO vins (domaine, cuvee, type_vin, millesime, region, description, photo_url) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?)",
-        (domaine, cuvee, type_vin, millesime, region, description, photo_url),
+        "INSERT INTO vins (domaine, cuvee, type_vin, millesime, region, description) "
+        "VALUES (?, ?, ?, ?, ?, ?)",
+        (domaine, cuvee, type_vin, millesime, region, description),
     )
     return Vin(
         id=cursor.lastrowid,
@@ -286,5 +285,4 @@ def create_vin(
         millesime=millesime,
         region=region,
         description=description,
-        photo_url=photo_url,
     )

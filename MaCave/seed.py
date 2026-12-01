@@ -75,15 +75,15 @@ def main() -> None:
         print(f"Vin existant : Château Montelena 1973 (id={vin_id})")
 
     # ------------------------------------------------------------------
-    # 1b. Vin avec image : Château Margaux 2015
+    # 1b. Vin : Château Margaux 2015
     # ------------------------------------------------------------------
     vin2_id = _get_vin_id(conn, "Château Margaux", 2015)
     if vin2_id is None:
         cursor = conn.execute(
             (
                 "INSERT INTO vins "
-                "(domaine, cuvee, type_vin, millesime, region, description, photo_url) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?)"
+                "(domaine, cuvee, type_vin, millesime, region, description) "
+                "VALUES (?, ?, ?, ?, ?, ?)"
             ),
             (
                 "Château Margaux",
@@ -93,18 +93,12 @@ def main() -> None:
                 "Bordeaux",
                 "Premier Grand Cru Classé de Margaux. "
                 "Un vin d'une élégance et d'une complexité exceptionnelles.",
-                "uploads/vins/demo_vin.jpg",
             ),
         )
         vin2_id = cursor.lastrowid
-        print(f"Vin créé : Château Margaux 2015 avec image (id={vin2_id})")
+        print(f"Vin créé : Château Margaux 2015 (id={vin2_id})")
     else:
-        # Mettre à jour l'image si le vin existe déjà
-        conn.execute(
-            "UPDATE vins SET photo_url = ? WHERE id = ?",
-            ("uploads/vins/demo_vin.jpg", vin2_id)
-        )
-        print(f"Vin existant : Château Margaux 2015 (id={vin2_id}) — image mise à jour")
+        print(f"Vin existant : Château Margaux 2015 (id={vin2_id})")
 
     # ------------------------------------------------------------------
     # 2. Compte ALICE

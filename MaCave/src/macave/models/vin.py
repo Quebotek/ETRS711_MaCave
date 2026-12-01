@@ -17,7 +17,6 @@ class Vin:
         millesime: int = 0,
         region: str = "",
         description: str = "",
-        photo_url: str = "",
         evaluations: list[Evaluation] | None = None,
     ) -> None:
         """Initialise une référence de vin.
@@ -30,7 +29,6 @@ class Vin:
             millesime: Année de récolte du raisin.
             region: Région de production (ex: "Bordeaux, France").
             description: Présentation générale du vin.
-            photo_url: URL ou chemin de l'image de l'étiquette.
             evaluations: Liste des évaluations communautaires.
         """
         self.id = id
@@ -40,7 +38,6 @@ class Vin:
         self.millesime = millesime
         self.region = region
         self.description = description
-        self.photo_url = photo_url
         self.evaluations = evaluations if evaluations is not None else []
 
     def __repr__(self) -> str:
