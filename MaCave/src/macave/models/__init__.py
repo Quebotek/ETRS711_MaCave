@@ -1,8 +1,7 @@
 """Modèles métier de l'application MaCave."""
 
-from .bouteille import Bouteille
+from .bouteille import Bouteille, StatutBouteille
 from .cave import Cave
-from .enums import StatutBouteille
 from .etagere import Etagere
 from .evaluation import Evaluation
 from .utilisateur import Utilisateur

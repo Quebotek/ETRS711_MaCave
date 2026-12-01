@@ -3,9 +3,16 @@
 from __future__ import annotations
 
 from datetime import date
+from enum import Enum
 
-from .enums import StatutBouteille
 from .evaluation import Evaluation
+
+
+class StatutBouteille(Enum):
+    """Énumération des statuts possibles d'une bouteille."""
+
+    EN_STOCK = "en_stock"
+    ARCHIVEE = "archivee"
 
 
 class Bouteille:
