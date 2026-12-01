@@ -72,6 +72,7 @@ ETRS711_MaCave/
     │       │   ├── __init__.py
     │       │   ├── bouteille.py
     │       │   ├── cave.py
+    │       │   ├── enums.py       # Énumérations (StatutBouteille)
     │       │   ├── etagere.py
     │       │   ├── evaluation.py
     │       │   ├── utilisateur.py
@@ -85,8 +86,9 @@ ETRS711_MaCave/
     │       │   ├── auth_routes.py
     │       │   ├── catalogue_routes.py
     │       │   ├── cave_routes.py
-    │       │   └── inventaire_routes.py  # Routes d'inventaire et notation
-    │       ├── static/        # Feuilles de style CSS et images
+    │       │   ├── inventaire_routes.py  # Routes d'inventaire et notation
+    │       │   └── profil_routes.py      # Gestion du profil utilisateur
+    │       ├── static/        # Feuilles de style CSS
     │       └── templates/     # Vues HTML Jinja2
     │           ├── base.html
     │           ├── auth/
@@ -96,7 +98,8 @@ ETRS711_MaCave/
     └── tests/                 # Tests unitaires et d'intégration
         ├── __init__.py
         ├── conftest.py        # Fixtures pytest (base MariaDB de test)
-        └── test_metier.py     # Couverture des scénarios R1 à R12
+        ├── test_metier.py     # Couverture des scénarios R1 à R12
+        └── test_services.py   # Tests des services métier (stock_service, auth_service)
 ```
 
 ---
