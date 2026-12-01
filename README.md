@@ -36,12 +36,12 @@ Projet réalisé dans le cadre de l'UE **ETRS711** (Conception et Programmation 
   * Modification restreinte à l'auteur de l'évaluation[cite: 4].
 * **Tableau de bord personnel :** Nombre de bouteilles, nombre de références distinctes, **nombre d'étagères**, occupation globale et valeur totale financière du stock (avec gestion explicite sans étagère pour éviter la division par zéro)[cite: 4].
 * **Interface web enrichie :**
-  * **Inventaire visuel** avec cartes de vins, **photos** (upload ou URL) et filtres (recherche, type, région).
+  * **Inventaire visuel** avec cartes de vins et filtres (recherche, type, région).
   * **Tri dynamique** de l'inventaire par domaine, cuvée, type, millésime, région, prix, note moyenne ou date d'ajout.
-  * **Fiches de vins détaillées** avec notes communautaires en évidence, **conseils & accords mets-vins**, et toutes les évaluations.
+  * **Fiches de vins détaillées** avec notes communautaires en évidence et **conseils & accords mets-vins**.
   * **Système de notation complet** : saisie de notes 0-20, commentaires de dégustation, modification de ses propres évaluations.
   * **Historique des dégustations** avec toutes les bouteilles archivées, triables par date, note, domaine ou millésime.
-  * **Catalogue amélioré** avec affichage des notes moyennes, nombre d'évaluations et gestion des images.
+  * **Catalogue amélioré** avec affichage des notes moyennes et nombre d'évaluations.
 * **Gestion du profil :**
   * Modification du nom d'utilisateur, de l'email et du mot de passe.
   * Validation des unicités et sécurité des mots de passe (hachage).
@@ -168,7 +168,6 @@ classDiagram
         -int millesime
         -string region
         -string description
-        -string photo_url
         -list[Evaluation] evaluations
         +calculer_note_moyenne() float | None
         +get_note_affichage() str
@@ -487,9 +486,9 @@ Le script `seed.py` initialise automatiquement deux comptes pour vérifier le co
 
 ## Limites et perspectives
 
-* **Photos des vins :** Gestion des images via **upload fichier** (JPG/PNG/GIF/WebP, max 5 Mo) ou **URL externe**.
-* ** Interface enrichie :** Inventaire visuel avec filtres, système de notation complet, conseils & accords mets-vins.
+* **Interface enrichie :** Inventaire visuel avec filtres, système de notation complet, conseils & accords mets-vins.
 * **Perspectives :** 
   * Export CSV/PDF de l'inventaire personnel
   * Statistiques personnelles de dégustation
   * Comparaison de vos notes avec la moyenne communautaire
+  * Gestion des photos des vins (upload ou URL)
