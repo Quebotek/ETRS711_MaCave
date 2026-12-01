@@ -199,6 +199,12 @@ classDiagram
         +modifier(note, commentaire) void
     }
 
+    class StatutBouteille {
+        <<enumeration>>
+        EN_STOCK
+        ARCHIVEE
+    }
+
     Utilisateur "1" *-- "1" Cave : possede
     Cave "1" *-- "0..*" Etagere : contient
     Etagere "1" *-- "0..*" Bouteille : stocke
@@ -206,6 +212,7 @@ classDiagram
     Utilisateur "1" <-- "0..*" Evaluation : redige
     Vin "1" *-- "0..*" Evaluation : recoit
     Bouteille "1" -- "0..1" Evaluation : evaluee lors de
+    Bouteille "1" --> "1" StatutBouteille : a
 ```
 
 ### 2. Diagramme de cas d'utilisation
