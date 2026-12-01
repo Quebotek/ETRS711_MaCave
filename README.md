@@ -1,6 +1,6 @@
 # MaCave — Gestion collaborative d'une cave à vin
 
-Application web multi-utilisateurs développée en **Python avec Flask** et **SQLite** permettant aux amateurs de vin de gérer leur stock privé de bouteilles, d'organiser leurs étagères et de partager leurs évaluations au sein d'une communauté[cite: 1, 5].
+Application web multi-utilisateurs développée en **Python avec Flask** et **MariaDB** permettant aux amateurs de vin de gérer leur stock privé de bouteilles, d'organiser leurs étagères et de partager leurs évaluations au sein d'une communauté[cite: 1, 5].
 
 Projet réalisé dans le cadre de l'UE **ETRS711** (Conception et Programmation Orientée Objet)[cite: 1].
 
@@ -60,14 +60,14 @@ ETRS711_MaCave/
     ├── README.md          # Documentation technique détaillée
     ├── pyproject.toml     # Métadonnées, dépendances et configuration (uv, ruff, pytest)
     ├── uv.lock            # Verrouillage reproductible des versions
-    ├── schema.sql         # Schéma relationnel SQLite avec contraintes d'intégrité
+    ├── schema_mariadb.sql # Schéma relationnel MariaDB avec contraintes d'intégrité
     ├── init_db.py         # Script d'initialisation de la base locale
     ├── seed.py            # Jeu de démonstration multi-comptes
     ├── src/
     │   └── macave/
     │       ├── __init__.py    # Factory de l'application Flask (create_app)
     │       ├── app.py         # Point d'entrée exécutable local
-    │       ├── db.py          # Gestion du cycle de vie SQLite (g.db)
+    │       ├── db.py          # Gestion du cycle de vie MariaDB (g.db)
     │       ├── models/        # Entités POO métier
     │       │   ├── __init__.py
     │       │   ├── bouteille.py
@@ -95,7 +95,7 @@ ETRS711_MaCave/
     │           └── inventaire/  # Templates d'inventaire
     └── tests/                 # Tests unitaires et d'intégration
         ├── __init__.py
-        ├── conftest.py        # Fixtures pytest (base SQLite :memory:)
+        ├── conftest.py        # Fixtures pytest (base MariaDB de test)
         └── test_metier.py     # Couverture des scénarios R1 à R12
 ```
 
@@ -114,11 +114,10 @@ ETRS711_MaCave/
 
 ## Persistance des données et cycle de vie
 
-* **Environnement local (SQLite) :** La base est stockée dans `MaCave/macave.db`[cite: 5]. Les données sont écrites directement sur disque et persistent après extinction (`Ctrl+C`) et relance de l'application[cite: 6].
-* **Environnement Docker (MariaDB) :** En conteneur, l'application utilise MariaDB pour la persistance (voir [docker-compose.yml](MaCave/docker-compose.yml)).
+* **Environnement Docker (MariaDB) :** L'application utilise MariaDB en conteneur pour la persistance (voir [docker-compose.yml](MaCave/docker-compose.yml)). Les données sont stockées dans un volume Docker persistant.
 * **Idempotence :** Le schéma s'appuie sur `CREATE TABLE IF NOT EXISTS` pour éviter d'altérer les enregistrements existants au redémarrage.
-* **Clés étrangères :** L'activation explicite de `PRAGMA foreign_keys = ON;` assure le contrôle référentiel côté SQLite[cite: 5].
-* **Environnement de test isolé :** La suite de tests tourne sur une base éphémère en mémoire vive (`:memory:`), évitant tout impact sur la base de développement.
+* **Clés étrangères :** Les contraintes de clés étrangères sont activées nativement dans MariaDB.
+* **Environnement de test isolé :** La suite de tests tourne sur une base de test isolée, évitant tout impact sur la base de développement.
 
 ---
 
@@ -348,9 +347,10 @@ cd MaCave
 uv sync
 ```
 
-### 2. Initialiser la base de données SQLite
+### 2. Initialiser la base de données MariaDB
 
 ```bash
+docker compose up -d db
 uv run python init_db.py
 ```
 
@@ -411,7 +411,7 @@ docker compose down
 # Reconstruire complètement après une modification du code
 docker compose up --build -d
 
-# Supprimer le volume de données (⚠️ supprime la base SQLite)
+# Supprimer le volume de données (⚠️ supprime la base MariaDB)
 rm -rf data/
 ```
 
